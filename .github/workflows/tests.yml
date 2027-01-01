@@ -14,7 +14,6 @@ jobs:
       # Başsız sunucuda WebGL için Mesa'nın yazılımsal sürücüsü (llvmpipe) kullanılır
       LIBGL_ALWAYS_SOFTWARE: '1'
       GALLIUM_DRIVER: llvmpipe
-      MOZ_X11_EGL: '1'
     steps:
       - name: Depoyu al
         uses: actions/checkout@v4
@@ -27,11 +26,13 @@ jobs:
       - name: Firefox kur
         uses: browser-actions/setup-firefox@v1
 
-      - name: Yazılımsal WebGL (Mesa) kur
+      # Başsız sunucuda ekran olmadan WebGL açılamıyor; Xvfb + Mesa llvmpipe ile
+      # gerçek bir sanal ekran verip tarayıcıyı görünür kipte çalıştırıyoruz.
+      - name: Sanal ekran (Xvfb) ve yazılımsal WebGL (Mesa) kur
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends \
-            libgl1-mesa-dri libglx-mesa0 libegl1 libegl-mesa0 libgles2 libgbm1 libosmesa6 \
+            xvfb libgl1-mesa-dri libglx-mesa0 libegl1 libegl-mesa0 libgles2 libgbm1 libosmesa6 \
             libx11-xcb1 libxcb-dri3-0 libxcb-glx0 libxdamage1 libxfixes3 libxrandr2 libxcomposite1 libxkbcommon0
 
       - name: Firefox sürümü
@@ -41,4 +42,4 @@ jobs:
         run: python3 build.py --kontrol
 
       - name: Duman testleri (oyun + tek dosya + PWA)
-        run: python3 tests/marionette.py --pwa
+        run: xvfb-run -a -s "-screen 0 1440x900x24" python3 tests/marionette.py --pwa --gorunur

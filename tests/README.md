@@ -17,7 +17,13 @@ python3 tests/marionette.py --pwa      # + HTTP/PWA/service worker/çevrimdış�
 python3 tests/marionette.py --gorunur  # tarayıcı penceresini göster
 ```
 
-Çıkış kodu 0 ise tüm kontroller geçmiştir. Testler kendi geçici Firefox profilini ve boş
+Başsız (ekransız) sunucularda WebGL açılamadığı için sanal ekranla çalıştırın:
+
+```bash
+xvfb-run -a -s "-screen 0 1440x900x24" python3 tests/marionette.py --pwa --gorunur
+```
+
+GitHub Actions (`tests.yml`) da böyle yapar. Çıkış kodu 0 ise tüm kontroller geçmiştir. Testler kendi geçici Firefox profilini ve boş
 bir Marionette portunu kullanır; çalışan başka bir tarayıcıyı etkilemez. Test sonunda
 `localStorage` temizlenir.
 
