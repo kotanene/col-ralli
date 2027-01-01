@@ -13,6 +13,7 @@ gerektirmez: `Çöl Ralli.html` dosyasına çift tıklamak yeterlidir (`file://`
 | `Çöl Ralli (tek dosya).html` | `build.py` ile üretilen tek dosyalık sürüm (three.js gömülü). Elle düzenlemeyin. |
 | `index.html` | Kök adrese girildiğinde oyunu açan yönlendirme sayfası (GitHub Pages / statik sunucu). |
 | `build.py` | Tek dosyalık sürümü derler (`python3 build.py`). |
+| `yayinla.py` | Tek komutla GitHub'a yayınlar: depo oluşturur, Pages'i açar, `main`'i push eder. |
 | `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png` | PWA dosyaları (ana sayfa + çevrimdışı önbellek). Yalnızca http(s) üzerinden sunulduğunda devreye girer. |
 | `tests/marionette.py` | Headless Firefox + Marionette ile uçtan uca duman testleri. |
 | `tests/README.md` | Testlerin nasıl çalıştırılacağı. |
@@ -105,6 +106,26 @@ Yeni dünya eklemek için `DUNYA_TANIM`'a tanım, `dunyaOlusturAsync` içine ür
 Konsolda `__CPG__` nesnesi hata ayıklama için hazırdır: `__CPG__.durum()`, `__CPG__.baslat()`,
 `__CPG__.sec('dunya','kar')`, `__CPG__.etapBitir()`, `__CPG__.hayaletIzle()`, `__CPG__.fotoVeri()`,
 `__CPG__.cp()`, `__CPG__.hata()` gibi.
+
+## GitHub'a yayınlama
+
+Klasör zaten bir git deposudur (`main` dalı). GitHub'da boş bir depo açıp elle push edebilirsin:
+
+```bash
+git remote add origin https://github.com/KULLANICI/col-ralli.git
+git push -u origin main
+```
+
+Ya da `yayinla.py` her şeyi kendisi yapar (depo oluşturma, Pages'i açma, push):
+
+```bash
+python3 yayinla.py                # kullanıcı adı ve token gizli sorulur
+```
+
+Token: GitHub → Settings → Developer settings → Personal access tokens → Tokens (classic);
+**`repo`** ve **`workflow`** izinleri yeterlidir (kısa süreli oluşturup sonra iptal edebilirsin).
+Push sonrası `.github/workflows/pages.yml` siteyi `https://KULLANICI.github.io/col-ralli/`
+adresine yayınlar; `tests.yml` her push'ta duman testlerini çalıştırır.
 
 ## Geliştirme
 

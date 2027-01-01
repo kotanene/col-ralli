@@ -27,8 +27,10 @@ jobs:
       - name: Tek dosya derlemesini doğrula
         run: python3 build.py --kontrol
 
-      - name: Pages'i yapılandır
+      - name: Pages'i yapılandır (kapalıysa aç)
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: Statik siteyi paketle
         uses: actions/upload-pages-artifact@v3
