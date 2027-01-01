@@ -193,6 +193,15 @@ def oyun_ac(t, b, url, tek_dosya=False):
     t.ok("toplanabilir ve engeller üretildi", d["yildizToplam"] >= 30 and d["engelSay"] > 100, str((d["yildizToplam"], d["engelSay"])))
     t.ok("canlı dünya öğeleri var", d["trafikSay"] >= 3 and d["bulutSay"] > 0 and d["kusSay"] > 0, str((d["trafikSay"], d["bulutSay"], d["kusSay"])))
     t.ok("bloom son işleme etkin", d["post"] is True)
+    # Çok yavaş (yazılımsal WebGL'li) ortamlarda sürekli kare çizimi oyun döngüsünü
+    # kilitliyor; kare hızını ölçüp gerekiyorsa döngüdeki çizimi kapat (fotoğraf modu
+    # ve diğer açık render çağrıları etkilenmez).
+    b.js("window.__kareTest={n:0,t0:performance.now()};(function f(){window.__kareTest.n++;if(performance.now()-window.__kareTest.t0<700)requestAnimationFrame(f)})(); return 1")
+    time.sleep(0.8)
+    fps = b.js("var k=window.__kareTest; return k.n/((performance.now()-k.t0)/1000)")
+    if isinstance(fps, (int, float)) and fps < 12:
+        b.js("window.__CPG__.renderAtla(true); return 1")
+        print("  i %s: ortam yavaş (%.1f kare/sn) — sürekli çizim kapatıldı, mantık tam hızda test ediliyor" % (t.baslik, fps))
     if tek_dosya:
         t.ok("tek dosya: three gömülü, dış three isteği yok", b.js("return !document.querySelector('script[src]')"))
     return True

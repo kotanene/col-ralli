@@ -23,7 +23,12 @@ Başsız (ekransız) sunucularda WebGL açılamadığı için sanal ekranla çal
 xvfb-run -a -s "-screen 0 1440x900x24" python3 tests/marionette.py --pwa --gorunur
 ```
 
-GitHub Actions (`tests.yml`) da böyle yapar. Çıkış kodu 0 ise tüm kontroller geçmiştir. Testler kendi geçici Firefox profilini ve boş
+GitHub Actions (`tests.yml`) da böyle yapar. Çıkış kodu 0 ise tüm kontroller geçmiştir.
+
+Çok yavaş ortamlarda (ör. yazılımsal WebGL ile ~1 kare/sn) test, kare hızını ölçüp
+oyun döngüsündeki sürekli çizimi `__CPG__.renderAtla(true)` ile kapatır; fizik, arayüz,
+fotoğraf yakalama ve diğer mantıklar tam hızda test edilmeye devam eder. Normal donanımda
+çizim açık kalır. Testler kendi geçici Firefox profilini ve boş
 bir Marionette portunu kullanır; çalışan başka bir tarayıcıyı etkilemez. Test sonunda
 `localStorage` temizlenir.
 

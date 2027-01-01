@@ -3392,6 +3392,7 @@ async function baslatOyun(){
  }
 }
 let sonSim=performance.now();
+let renderAtla=false; /* yalnızca test/otomasyon: çok yavaş (yazılımsal) WebGL ortamlarında kare çizimini atlar */
 ren.setAnimationLoop(()=>{
  const simdi=performance.now();
  let dt=(simdi-sonSim)/1000;sonSim=simdi;
@@ -3399,7 +3400,7 @@ ren.setAnimationLoop(()=>{
  gamepadGuncelle();
  guncelle(dt);
  gorselGuncelle(dt,simdi/1000);
- renderYap();
+ if(!renderAtla)renderYap();
 });
 baslatOyun();
 
@@ -3427,7 +3428,7 @@ window.__CPG__={
  },
  tus,
  baslat:yarisiBaslat,guncelle,gorselGuncelle,sifirla,duraklat,devamEt,oyuncuyuPisteAl,anaMenuyeDon,
- ciz:()=>renderYap(),renderYap,cizHarita,arayuzGuncelle,bilgiGuncelle,acikKaydet,acikHemenKaydet,muzikPlanla,sesBaslat,sesCal,haritaHazirla,
+ ciz:()=>renderYap(),renderYap,renderAtla:(v)=>{renderAtla=!!v;return renderAtla},renderDurumu:()=>renderAtla,cizHarita,arayuzGuncelle,bilgiGuncelle,acikKaydet,acikHemenKaydet,muzikPlanla,sesBaslat,sesCal,haritaHazirla,
  yakin:(x,z,id)=>yolBul(x,z,id),
  pist:(t)=>{if(!ANA)return null;const N=ANA.noktalar.length;const i=((Math.round((((t%1)+1)%1)*N)%N)+N)%N;return ANA.noktalar[i]},
  izYaz,zeminY,isikKipUygula,sinirDuvari,haritaTamCiz,hizliNoktalarAl,hizliSeyahat,isaretAl,isaretKoy,isaretSil,
