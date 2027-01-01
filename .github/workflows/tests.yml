@@ -1,0 +1,32 @@
+name: Duman Testleri
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Depoyu al
+        uses: actions/checkout@v4
+
+      - name: Python kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Firefox kur
+        uses: browser-actions/setup-firefox@v1
+
+      - name: Tek dosya derlemesi güncel mi?
+        run: python3 build.py --kontrol
+
+      - name: Tek dosyayı yeniden derle ve farkı doğrula
+        run: python3 build.py
+
+      - name: Duman testleri (oyun + tek dosya + PWA)
+        run: python3 tests/marionette.py --pwa

@@ -11,10 +11,12 @@ gerektirmez: `Çöl Ralli.html` dosyasına çift tıklamak yeterlidir (`file://`
 | `Çöl Ralli.html` | **Ana kaynak.** Oyun kodu (HTML + CSS + JS) burada; `three.min.js` ayrı yüklenir. |
 | `three.min.js` | three.js r128 (MIT). |
 | `Çöl Ralli (tek dosya).html` | `build.py` ile üretilen tek dosyalık sürüm (three.js gömülü). Elle düzenlemeyin. |
+| `index.html` | Kök adrese girildiğinde oyunu açan yönlendirme sayfası (GitHub Pages / statik sunucu). |
 | `build.py` | Tek dosyalık sürümü derler (`python3 build.py`). |
 | `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png` | PWA dosyaları (ana sayfa + çevrimdışı önbellek). Yalnızca http(s) üzerinden sunulduğunda devreye girer. |
 | `tests/marionette.py` | Headless Firefox + Marionette ile uçtan uca duman testleri. |
 | `tests/README.md` | Testlerin nasıl çalıştırılacağı. |
+| `.github/workflows/` | GitHub Actions: Pages'e yayınlama (`pages.yml`) ve duman testleri (`tests.yml`). |
 
 ## Nasıl oynanır?
 

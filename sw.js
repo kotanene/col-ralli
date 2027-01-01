@@ -1,8 +1,9 @@
 /* Çöl Ralli — çevrimdışı önbellek (service worker)
    Sadece http(s) üzerinden sunulduğunda kayıt olur; file:// ile açılışta gerekmez. */
-const SURUM = 'col-ralli-v1';
+const SURUM = 'col-ralli-v2';
 const KABUK = [
   './',
+  './index.html',
   './Çöl Ralli.html',
   './Çöl Ralli (tek dosya).html',
   './three.min.js',
